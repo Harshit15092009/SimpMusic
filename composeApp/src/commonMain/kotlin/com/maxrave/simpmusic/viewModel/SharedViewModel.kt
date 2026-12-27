@@ -677,7 +677,7 @@ class SharedViewModel(
                         }.collectLatest {
                             val nowPlaying = it.second
                             val timeline = it.first
-                            // Lyrics and canvas both key off the track's length, which a live stream has none of.
+                            // Canvas lookup needs a known duration, which a live stream does not have.
                             if (timeline.isLive) return@collectLatest
                             log("Timeline job ${(it.first.total.toString() + it.second.songEntity?.videoId).hashCode()}")
                             // In a crossfade the timeline turns to the incoming track while this state
@@ -694,10 +694,6 @@ class SharedViewModel(
                                     Logger.w(tag, "MediaId is ${nowPlaying.mediaItem.mediaId}")
                                     getCanvas(nowPlaying.mediaItem.mediaId, durationSeconds)
                                 }
-                                if (nowPlayingScreenData.value.lyricsData == null) {
-                                    Logger.w(tag, "Get lyrics from format")
-                                    getLyrics(song, durationSeconds)
-                                }
                             }
                         }
                 }
@@ -705,24 +701,6 @@ class SharedViewModel(
                 launch {
                     dataStoreManager.watchVideoInsteadOfPlayingAudio.collectLatest {
                         _getVideo.value = it == TRUE
-                    }
-                }
-            val lyricsSourcesJob =
-                launch {
-                    combine(
-                        dataStoreManager.lyricsSources,
-                        dataStoreManager.preferWordSyncedLyrics,
-                        dataStoreManager.youtubeAutoCaptions,
-                        ::Triple,
-                    ).collectLatest {
-                        refetchLyrics()
-                    }
-                }
-            val transcriptForVideosJob =
-                launch {
-                    // Only a video's lyrics depend on it; the first value is the one already in use.
-                    dataStoreManager.youtubeTranscriptForVideos.drop(1).collectLatest {
-                        if (nowPlayingState.value?.mediaItem?.isVideo() == true) refetchLyrics()
                     }
                 }
             val shareSavedLyricsJob =
@@ -743,7 +721,6 @@ class SharedViewModel(
 //                }
             timeLineJob.join()
             checkGetVideoJob.join()
-            lyricsSourcesJob.join()
             shareSavedLyricsJob.join()
 //            controllerStateJob.join()
         }

@@ -79,7 +79,7 @@ import kotlin.reflect.KClass
  */
 @Composable
 fun AppBottomNavigationBar(
-    startDestination: Any = HomeDestination,
+    startDestination: Any = SearchDestination,
     navController: NavController,
     showAnalyticsTab: Boolean = false,
     showMixForYouTab: Boolean = false,
@@ -92,8 +92,6 @@ fun AppBottomNavigationBar(
     val bottomNavScreens =
         listOfNotNull(
             BottomNavScreen.Home,
-            BottomNavScreen.MixForYou.takeIf { showMixForYouTab },
-            BottomNavScreen.Analytics.takeIf { showAnalyticsTab },
             BottomNavScreen.Library,
             BottomNavScreen.Search,
         )
@@ -409,7 +407,7 @@ internal fun Modifier.foldedCircle(fullWidth: Dp): Modifier =
 
 @Composable
 fun AppNavigationRail(
-    startDestination: Any = HomeDestination,
+    startDestination: Any = SearchDestination,
     navController: NavController,
     showAnalyticsTab: Boolean = false,
     showMixForYouTab: Boolean = false,
@@ -420,8 +418,6 @@ fun AppNavigationRail(
     val bottomNavScreens =
         listOfNotNull(
             BottomNavScreen.Home,
-            BottomNavScreen.MixForYou.takeIf { showMixForYouTab },
-            BottomNavScreen.Analytics.takeIf { showAnalyticsTab },
             BottomNavScreen.Library,
             BottomNavScreen.Search,
         )

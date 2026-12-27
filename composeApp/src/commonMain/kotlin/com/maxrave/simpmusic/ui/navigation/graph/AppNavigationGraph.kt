@@ -76,7 +76,7 @@ internal inline fun <reified T : Any> NavGraphBuilder.screen(
 fun AppNavigationGraph(
     innerPadding: PaddingValues,
     navController: NavHostController,
-    startDestination: Any = HomeDestination,
+    startDestination: Any = SearchDestination,
     hideNavBar: () -> Unit = { },
     showNavBar: (shouldShowNowPlayingSheet: Boolean) -> Unit = { },
     showNowPlayingSheet: () -> Unit = {},
