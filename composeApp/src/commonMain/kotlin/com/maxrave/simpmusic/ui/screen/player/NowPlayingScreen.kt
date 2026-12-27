@@ -651,7 +651,11 @@ fun NowPlayingScreenContent(
     }
     val state =
         NowPlayingContentState(
-            screenData = screenDataState,
+            screenData =
+                screenDataState.copy(
+                    lyricsData = null,
+                    lyricsNotFound = false,
+                ),
             controllerState = controllerState,
             timelineState = timelineState,
             timelineFlow = sharedViewModel.timeline,
@@ -739,7 +743,7 @@ fun NowPlayingScreenContent(
                 commentDraft = draft
                 showCommentsSheet = true
             },
-            onShowFullscreenLyrics = { showFullscreenLyrics = true },
+            onShowFullscreenLyrics = {},
             onShowVoteDialog = { showVoteDialog = true },
             onLyricsOffsetChange = { sharedViewModel.setLyricsOffsetMs(it) },
             onEnterFullscreenVideo = {
@@ -854,20 +858,7 @@ fun NowPlayingScreenContent(
             },
             song = null, // Auto set now playing
             setSleepTimerEnable = true,
-            changeLyricsSourcesEnable = true,
-            onFindLyrics =
-                nowPlayingState?.songEntity?.let { song ->
-                    { findLyricsFor = arrayListOf(song.videoId, song.title, song.artistName?.firstOrNull().orEmpty()) }
-                },
-            // Offered only once every provider and the offline cache came back empty for this song.
-            onAddLyrics =
-                nowPlayingState
-                    ?.songEntity
-                    ?.takeIf { screenDataState.lyricsNotFound && screenDataState.lyricsData == null }
-                    ?.let { song ->
-                        { addLyricsFor = arrayListOf(song.videoId, song.title, song.artistName?.joinToString(", ").orEmpty()) }
-                    },
-            onDeleteLyrics = screenDataState.lyricsData?.let { shown -> { sharedViewModel.deleteLyrics(shown) } },
+            changeLyricsSourcesEnable = false,
             youTubeDislike =
                 when {
                     !isUserLoggedIn -> null

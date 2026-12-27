@@ -46,7 +46,7 @@ import kotlin.reflect.KClass
 
 @Composable
 expect fun LiquidGlassAppBottomNavigationBar(
-    startDestination: Any = HomeDestination,
+    startDestination: Any = SearchDestination,
     navController: NavController,
     backdrop: PlatformBackdrop,
     viewModel: SharedViewModel,
